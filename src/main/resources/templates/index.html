@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Accueil')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">Signature numérique d'organisation</div>
+    <h1>Authenticité des documents de
+      <span class="grad" th:text="${orgName}">l'organisation</span>
+    </h1>
+    <p class="lead">Vérifiez qu'un document vient réellement de l'organisation et qu'il n'a pas été modifié depuis sa signature  en quelques secondes.</p>
+    <div class="hero-actions">
+      <a class="btn" th:href="@{/verify}">Vérifier un document</a>
+      <a class="btn secondary" th:if="${nav == null or nav.username() == null}" th:href="@{/login}">Espace employés</a>
+      <a class="btn secondary" th:if="${nav != null and nav.signer()}" th:href="@{/sign}">Signer un document</a>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card interactive shine">
+      <div class="icon-badge">✓</div>
+      <h2>Vérifier un document</h2>
+      <p class="muted">Ouvert à tous, sans compte. Déposez le PDF reçu : contrôle de la signature numérique et du registre.</p>
+      <a class="btn secondary" th:href="@{/verify}">Lancer une vérification</a>
+    </section>
+    <section class="card interactive shine">
+      <div class="icon-badge">✎</div>
+      <h2>Espace employés</h2>
+      <p class="muted">Réservé aux personnes habilitées : signature des documents au nom de l'organisation, clé unique sécurisée.</p>
+      <a class="btn secondary" th:if="${nav == null or nav.username() == null}" th:href="@{/login}">Se connecter</a>
+      <a class="btn secondary" th:if="${nav != null and nav.signer()}" th:href="@{/sign}">Signer maintenant</a>
+    </section>
+  </div>
+
+  <section class="card shine">
+    <h2>Comment se fier à ce site ?</h2>
+    <p class="muted" style="margin-bottom:0">
+      Le certificat de l'organisation et son empreinte sont publiés sur la page
+      <a th:href="@{/certificate}" style="color:var(--accent-2)">Certificat</a>.
+      Comparez cette empreinte avec celle communiquée par l'organisation (courrier, téléphone).
+    </p>
+  </section>
+</main>
+<footer th:replace="~{fragments :: foot}"></footer>
+</body>
+</html>

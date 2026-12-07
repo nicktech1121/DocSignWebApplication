@@ -1,0 +1,2 @@
+Erreur : impossible de trouver ou de charger la classe principale .f
+Causé par : java.lang.ClassNotFoundException: /f

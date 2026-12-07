@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Vérifier un document')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <div class="hero">
+    <div class="eyebrow">Contrôle public</div>
+    <h1>Vérifier un document</h1>
+    <p class="lead">Le fichier est analysé en mémoire puis oublié : il n'est jamais conservé sur le serveur.</p>
+  </div>
+  <div class="grid">
+    <section class="card shine">
+      <div class="icon-badge">PDF</div>
+      <h2>PDF signé</h2>
+      <p class="muted">Document reçu au format PDF avec signature intégrée.</p>
+      <form th:action="@{/verify/pdf}" method="post" enctype="multipart/form-data">
+        <div class="file-zone">
+          <label for="pdf" style="margin-top:0">Document PDF</label>
+          <input id="pdf" type="file" name="file" accept=".pdf,application/pdf" required>
+        </div>
+        <button class="btn" type="submit">Vérifier le PDF</button>
+      </form>
+    </section>
+    <section class="card shine">
+      <div class="icon-badge">.sig</div>
+      <h2>Fichier + signature .sig</h2>
+      <p class="muted">Document non-PDF accompagné de sa signature détachée.</p>
+      <form th:action="@{/verify/detached}" method="post" enctype="multipart/form-data">
+        <div class="file-zone">
+          <label for="doc" style="margin-top:0">Document</label>
+          <input id="doc" type="file" name="file" required>
+          <label for="sig">Fichier .sig</label>
+          <input id="sig" type="file" name="signature" accept=".sig,text/plain" required>
+        </div>
+        <button class="btn" type="submit">Vérifier le fichier</button>
+      </form>
+    </section>
+  </div>
+</main>
+<footer th:replace="~{fragments :: foot}"></footer>
+</body>
+</html>

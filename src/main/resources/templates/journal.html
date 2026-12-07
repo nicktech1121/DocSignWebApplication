@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Journal des signatures')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <div class="hero">
+    <div class="eyebrow">Traçabilité interne</div>
+    <h1>Journal des signatures</h1>
+    <p class="muted" th:text="${admin} ? 'Toutes les signatures (200 dernières).' : 'Vos signatures (200 dernières).'">Journal</p>
+  </div>
+  <div class="notice ok" th:if="${ok}" th:text="${ok}">OK</div>
+  <div class="notice error" th:if="${error}" th:text="${error}">Erreur</div>
+  <section class="card shine" style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Référence</th><th>Date</th><th>Type</th><th>Fichier</th>
+          <th>Signé par</th><th>État</th><th th:if="${admin}">Révocation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="e : ${entries}">
+          <td class="mono" th:text="${e.ref()}">REF</td>
+          <td th:text="${e.date()}">date</td>
+          <td th:text="${e.kind()}">PDF</td>
+          <td th:text="${e.fileName()}">fichier</td>
+          <td th:text="${e.signedBy()}">employé</td>
+          <td>
+            <span class="tag ok" th:unless="${e.revoked()}">Valide</span>
+            <span class="tag bad" th:if="${e.revoked()}" th:text="${e.revokedInfo()}">Révoqué</span>
+          </td>
+          <td th:if="${admin}">
+            <form th:unless="${e.revoked()}" th:action="@{/journal/{ref}/revoke(ref=${e.ref()})}" method="post">
+              <input type="text" name="reason" maxlength="200" placeholder="Raison" required>
+              <button class="btn danger small" type="submit">Révoquer</button>
+            </form>
+          </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(entries)}"><td colspan="7" class="muted">Aucune signature pour le moment.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<footer th:replace="~{fragments :: foot}"></footer>
+</body>
+</html>

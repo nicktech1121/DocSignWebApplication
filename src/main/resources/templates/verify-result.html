@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Résultat de la vérification')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <div class="banner" th:classappend="${result.css()}" th:text="${result.title()}">Résultat</div>
+  <section class="card shine">
+    <p th:text="${result.message()}">Message</p>
+    <table>
+      <tr th:if="${result.orgCode() != null || result.orgName() != null}">
+        <th>Organisation</th>
+        <td>
+          <span th:if="${result.orgName() != null}" th:text="${result.orgName()}">Organisation</span>
+          <span th:if="${result.orgName() != null && result.orgCode() != null}"> — </span>
+          <code th:if="${result.orgCode() != null}" th:text="${result.orgCode()}">ORG-DEFAULT</code>
+        </td>
+      </tr>
+      <tr th:if="${result.signer() != null}"><th>Signataire</th><td th:text="${result.signer()}">Organisation</td></tr>
+      <tr th:if="${result.fingerprint() != null}"><th>Empreinte du certificat (SHA-256)</th><td class="mono" th:text="${result.fingerprint()}">AB:CD</td></tr>
+      <tr th:if="${result.ref() != null}"><th>Référence au registre</th><td class="mono" th:text="${result.ref()}">ABCDEFGHIJ</td></tr>
+      <tr th:if="${result.registeredAt() != null}"><th>Signé le</th><td th:text="${result.registeredAt()}">date</td></tr>
+      <tr><th>Empreinte du fichier envoyé (SHA-256)</th><td class="mono" th:text="${result.sha256()}">hash</td></tr>
+    </table>
+    <p class="muted">Comparez l'empreinte du certificat avec celle publiée sur la page <a th:href="@{/certificate}">Certificat</a>.</p>
+    <a class="btn secondary" th:href="@{/verify}">Vérifier un autre document</a>
+  </section>
+</main>
+<footer th:replace="~{fragments :: foot}"></footer>
+</body>
+</html>

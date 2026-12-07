@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' · DocSign'">DocSign</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="top" th:fragment="nav">
+  <div class="bar">
+    <a class="brand" th:href="@{/}" th:text="${orgName} ?: 'DocSign'">DocSign</a>
+    <a th:href="@{/verify}">Vérifier</a>
+    <a th:href="@{/certificate}">Certificat</a>
+    <a th:if="${nav != null and nav.signer()}" th:href="@{/sign}">Signer</a>
+    <a th:if="${nav != null and nav.signer()}" th:href="@{/journal}">Journal</a>
+    <a th:if="${nav != null and nav.admin()}" th:href="@{/admin/users}">Comptes</a>
+    <a th:if="${nav != null and nav.username() != null}" th:href="@{/account/setup}" th:text="${nav.username()}">compte</a>
+    <a th:if="${nav == null or nav.username() == null}" th:href="@{/login}">Espace employés</a>
+    <form th:if="${nav != null and nav.username() != null}" th:action="@{/logout}" method="post">
+      <button type="submit">Déconnexion</button>
+    </form>
+  </div>
+</header>
+<footer th:fragment="foot">
+  <p>Seules les personnes habilitées de l'organisation peuvent signer. La vérification est ouverte à tous et
+     les documents envoyés pour vérification ne sont pas conservés.</p>
+</footer>
+</body>
+</html>

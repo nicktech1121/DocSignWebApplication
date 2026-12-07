@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Comptes')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <h1>Comptes des employés</h1>
+  <div class="notice ok" th:if="${ok}" th:text="${ok}">OK</div>
+  <div class="notice error" th:if="${error}" th:text="${error}">Erreur</div>
+  <div class="notice secret" th:if="${created != null}">
+    <p><strong>Mot de passe temporaire de <span th:text="${created.username()}">user</span> :</strong>
+       <code th:text="${created.temporaryPassword()}">xxxx</code></p>
+    <p class="muted">Affiché une seule fois. Transmettez-le par un canal sûr ; il expire dans 24 heures.
+       La personne devra le remplacer et activer la double authentification à sa première connexion.</p>
+  </div>
+
+  <section class="card shine">
+    <h2>Créer un compte</h2>
+    <form th:action="@{/admin/users}" method="post" autocomplete="off">
+      <label for="username">Identifiant (lettres minuscules, chiffres, . _ -)</label>
+      <input id="username" type="text" name="username" maxlength="32" required>
+      <label for="role">Rôle</label>
+      <select id="role" name="role">
+        <option value="SIGNER">Signataire</option>
+        <option value="ADMIN">Administrateur</option>
+      </select>
+      <div th:if="${isSuperAdmin}">
+        <label for="orgName">Nom de l'organisation (génère un UUID automatiquement si nouvelle)</label>
+        <input id="orgName" type="text" name="orgName" maxlength="120" placeholder="Ex. TechSoft sarl">
+      </div>
+      <button class="btn" type="submit">Créer</button>
+    </form>
+  </section>
+
+  <table>
+    <thead><tr><th>Identifiant</th><th>Rôle</th><th>Organisation</th><th>État</th><th>Configuration</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr th:each="u : ${users}">
+        <td th:text="${u.username}">user</td>
+        <td th:text="${u.role}">SIGNER</td>
+        <td>
+          <span th:text="${u.orgName != null && !#strings.isEmpty(u.orgName)} ? ${u.orgName} : (${u.orgCode != null ? u.orgCode : 'ORG-DEFAULT'})">TechSoft sarl</span>
+        </td>
+        <td>
+          <span class="tag ok" th:if="${u.enabled}">Actif</span>
+          <span class="tag bad" th:unless="${u.enabled}">Désactivé</span>
+        </td>
+        <td th:text="${u.mustChangePassword} ? 'Mot de passe temporaire' : (${u.totpEnabled} ? 'Complète' : '2FA à activer')">état</td>
+        <td>
+          <form class="inline" th:action="@{/admin/users/enabled}" method="post">
+            <input type="hidden" name="username" th:value="${u.username}">
+            <input type="hidden" name="enabled" th:value="${!u.enabled}">
+            <button class="btn secondary small" type="submit" th:text="${u.enabled} ? 'Désactiver' : 'Activer'">Désactiver</button>
+          </form>
+          <form class="inline" th:action="@{/admin/users/reset}" method="post">
+            <input type="hidden" name="username" th:value="${u.username}">
+            <button class="btn secondary small" type="submit">Réinitialiser l'accès</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+<footer th:replace="~{fragments :: foot}"></footer>
+</body>
+</html>

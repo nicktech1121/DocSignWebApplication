@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Registre')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <div class="banner ok" th:if="${!revoked}">✔ Document enregistré par l'organisation</div>
+  <div class="banner bad" th:if="${revoked}">✘ Document révoqué par l'organisation</div>
+  <section class="card shine">
+    <table>
+      <tr><th>Référence</th><td class="mono" th:text="${ref}">ABCDEFGHIJ</td></tr>
+      <tr th:if="${orgCode != null || orgName != null}">
+        <th>Organisation</th>
+        <td>
+          <span th:if="${orgName != null}" th:text="${orgName}">Organisation</span>
+          <span th:if="${orgName != null && orgCode != null}"> — </span>
+          <code th:if="${orgCode != null}" th:text="${orgCode}">ORG-DEFAULT</code>
+        </td>
+      </tr>
+      <tr><th>Type</th><td th:text="${kind}">PDF signé</td></tr>
+      <tr><th>Signé le</th><td th:text="${signedAt}">date</td></tr>
+      <tr th:if="${revoked}"><th>Révoqué le</th><td th:text="${revokedAt}">date</td></tr>
+    </table>
+    <p class="muted">Cette page confirme l'enregistrement, mais pas le contenu : pour contrôler un document,
+       déposez-le sur la page <a th:href="@{/verify}">Vérifier un document</a>.</p>
+  </section>
+</main>
+<footer th:replace="~{fragments :: foot}"></footer>
+</body>
+</html>

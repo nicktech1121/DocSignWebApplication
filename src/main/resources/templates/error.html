@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Erreur')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <h1>Cette page n'est pas disponible</h1>
+  <p class="muted">La page demandée n'existe pas, ou vous n'avez pas le droit d'y accéder.</p>
+  <a class="btn secondary" th:href="@{/}">Retour à l'accueil</a>
+</main>
+<footer th:replace="~{fragments :: foot}"></footer>
+</body>
+</html>

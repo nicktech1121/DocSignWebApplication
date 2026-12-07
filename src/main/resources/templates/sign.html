@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Signer un document')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <div class="hero">
+    <div class="eyebrow">Signature organisation / Organization Signing</div>
+    <h1>Signer un document</h1>
+    <p class="lead">Outil de signature et de vérification : le document est signé au nom de l'organisation. Votre identité reste dans le journal interne uniquement.</p>
+  </div>
+  <div class="notice ok" th:if="${ok}" th:text="${ok}">OK</div>
+  <div class="notice error" th:if="${error}" th:text="${error}">Erreur</div>
+  <section class="card shine">
+    <p class="muted">Un <strong>PDF</strong> est renvoyé signé (mise à jour incrémentale sans altération du contenu d'origine) ; tout autre fichier donne un fichier de signature séparée <code>.sig</code> à conserver avec lui.</p>
+    <form th:action="@{/sign}" method="post" enctype="multipart/form-data">
+      <div class="file-zone">
+        <label for="file" style="margin-top:0">Document à signer / Document to sign</label>
+        <input id="file" type="file" name="file" required>
+      </div>
+      <div style="margin:1rem 0">
+        <label style="display:flex;gap:0.5rem;align-items:flex-start;font-weight:normal;cursor:pointer">
+          <input id="confirmDoc" type="checkbox" name="confirmDoc" required style="margin-top:0.2rem">
+          <span>Je certifie avoir vérifié le contenu exact du document avant signature, respecter les règles d'usage de l'outil et signaler immédiatement toute utilisation illégitime ou anomalie.</span>
+        </label>
+      </div>
+      <button class="btn" type="submit">Signer et télécharger / Sign &amp; Download</button>
+    </form>
+    <p class="muted" style="margin-top:1.25rem;margin-bottom:0">
+      Le document n'est pas conservé sur le serveur. Votre identifiant, la date (GMT/UTC) et l'empreinte sont inscrits dans le
+      <a th:href="@{/journal}" style="color:var(--accent-2)">journal</a> ; votre nom n'apparaît pas dans le document signé.
+    </p>
+  </section>
+</main>
+<footer th:replace="~{fragments :: foot}"></footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Connexion')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <div class="login-wrap">
+    <div class="hero" style="text-align:center;margin-bottom:1.25rem">
+      <div class="eyebrow" style="margin-left:auto;margin-right:auto">Accès sécurisé</div>
+      <h1>Espace employés</h1>
+      <p class="lead" style="margin-left:auto;margin-right:auto">Connexion réservée aux membres habilités de l'organisation.</p>
+    </div>
+    <section class="card shine">
+      <div class="notice error" th:if="${param.error}">Identifiants invalides, code incorrect ou compte temporairement bloqué.</div>
+      <form th:action="@{/login}" method="post" autocomplete="off">
+        <label for="username">Identifiant</label>
+        <input id="username" type="text" name="username" required autofocus autocomplete="username" placeholder="votre.identifiant">
+        <label for="password">Mot de passe</label>
+        <input id="password" type="password" name="password" required autocomplete="current-password">
+        <label for="code">Code d'authentification (6 chiffres)</label>
+        <input id="code" type="text" name="code" inputmode="numeric" maxlength="7" autocomplete="one-time-code" placeholder="000000">
+        <p class="muted">Première connexion : laissez le code vide, vous configurerez ensuite l'application d'authentification.</p>
+        <button class="btn" type="submit" style="width:100%">Se connecter</button>
+      </form>
+    </section>
+  </div>
+</main>
+<footer th:replace="~{fragments :: foot}"></footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+Polices incluses dans ce dossier (sous-ensembles latins convertis en WOFF)
+===========================================================================
+
+1) Poppins (poppins-regular.woff, poppins-medium.woff, poppins-bold.woff)
+   Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+   Licence : SIL Open Font License, Version 1.1
+   This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+   Texte officiel de la licence : https://openfontlicense.org  (fichier OFL.txt du dépôt du projet Poppins)
+   https://scripts.sil.org/OFL
+
+2) TeX Gyre Pagella (pagella-regular.woff, pagella-italic.woff, pagella-bold.woff)
+   Copyright 2006-2018 for TeX Gyre extensions by B. Jackowski, J.M. Nowacki, et al. (on behalf of TeX USERS GROUPS). Vietnamese characters were added by Han The Thanh.
+   Licence : GUST Font License (GFL), version 1.0 ou ultérieure, libre d'usage et de redistribution.
+   Texte officiel : https://www.gust.org.pl/projects/e-foundry/licenses
+   Source : https://www.gust.org.pl/projects/e-foundry/tex-gyre/
+
+Ces fichiers sont des versions modifiées (sous-ensemble de caractères, conversion de format) : les noms et
+droits d'auteur d'origine sont conservés ci-dessus. Pour redistribuer le projet, joignez aussi les textes
+officiels des deux licences (liens ci-dessus).

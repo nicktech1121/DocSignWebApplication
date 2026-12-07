@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Certificat de l’organisation')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <div class="hero">
+    <div class="eyebrow">Confiance publique / Public Trust</div>
+    <h1>Certificat de l'organisation</h1>
+    <p class="lead">Identité, validité et empreinte du certificat utilisé pour signer au nom de l'organisation (outil de signature et de vérification).</p>
+  </div>
+  <div class="notice error" th:if="${expired}">Ce certificat est expiré / This certificate is expired.</div>
+  <section class="card shine">
+    <table>
+      <tr><th>Titulaire / Nom</th><td th:text="${subject}">Organisation</td></tr>
+      <tr th:if="${issuer != null and !#strings.isEmpty(issuer)}"><th>Émetteur / Issuer</th><td th:text="${issuer}">Autorité émettrice</td></tr>
+      <tr th:if="${serialNumber != null and !#strings.isEmpty(serialNumber)}"><th>Identifiant / N° série</th><td class="mono" th:text="${serialNumber}">01</td></tr>
+      <tr th:if="${algorithm != null and !#strings.isEmpty(algorithm)}"><th>Algorithme / Policy</th><td class="mono" th:text="${algorithm}">SHA384withECDSA / RSASSA-PSS</td></tr>
+      <tr><th>Empreinte SHA-256</th><td class="mono" th:text="${fingerprint}">AB:CD</td></tr>
+      <tr><th>Valide du (GMT / UTC)</th><td th:text="${validFrom}">date</td></tr>
+      <tr><th>Valide jusqu'au (GMT / UTC)</th><td th:text="${validUntil}">date</td></tr>
+    </table>
+    <p class="muted">Comparez l'empreinte SHA-256 avec celle communiquée par l'organisation via un canal indépendant. Vérifiez la conformité du certificat selon les règles de confiance applicables (notamment les normes de l'ANTIC au Cameroun).</p>
+    <a class="btn" th:href="@{/certificate.pem}">Télécharger le certificat (.pem)</a>
+  </section>
+</main>
+<footer th:replace="~{fragments :: foot}"></footer>
+</body>
+</html>
